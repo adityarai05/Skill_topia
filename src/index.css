@@ -1,0 +1,538 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;600;700;800&family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* NEW PREMIUM ACADEMIC PALETTE */
+    --background: 45 25% 96%; /* Cream background */
+    --foreground: 0 0% 15%; /* Dark slate text */
+
+    /* Primary: Deep Purple */
+    --primary: 260 72% 46%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Accent: Warm Orange */
+    --accent: 15 90% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Secondary: Soft Teal */
+    --secondary: 174 100% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Additional colors for visual hierarchy */
+    --gold: 48 100% 62%;
+    --mint: 150 60% 65%;
+    --coral: 0 100% 65%;
+
+    /* Card and popover */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+
+    /* Muted backgrounds */
+    --muted: 220 50% 96%;
+    --muted-foreground: 220 12% 45%;
+
+    /* Neutral colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 88%;
+    --input: 220 25% 92%;
+    --ring: 260 72% 46%;
+
+    --radius: 1rem; /* Modern rounded corners 16px */
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 15%;
+    --sidebar-primary: 260 72% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 260 72% 46%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 260 72% 46%;
+
+    --navy: 220 65% 18%;
+    --navy-light: 220 50% 30%;
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 40% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 40% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 260 72% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 174 100% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 25% 15%;
+    --muted-foreground: 220 20% 70%;
+
+    --accent: 15 90% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 25% 18%;
+    --input: 220 25% 18%;
+    --ring: 260 72% 56%;
+
+    --sidebar-background: 220 40% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 260 72% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 260 72% 56%;
+  }
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Nunito', 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, rgba(245 245 250 / 1), rgba(248 246 242 / 1));
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Baloo 2', 'Nunito', 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h1 { @apply text-slate-800; font-weight: 800; }
+  h2 { @apply text-slate-800; font-weight: 800; }
+  h3 { @apply text-slate-800; font-weight: 700; }
+
+  /* Modern button styles with depth */
+  button, .btn {
+    border-radius: 12px;
+    transition: all 200ms ease;
+    font-weight: 600;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  button:hover { 
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(108, 92, 231, 0.15);
+  }
+
+  /* Card styles with glassmorphism */
+  .card {
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .card:hover { 
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(108, 92, 231, 0.1);
+  }
+
+  /* Floating shapes for hero */
+  .floating-shape {
+    position: absolute; 
+    border-radius: 999px; 
+    opacity: 0.7; 
+    filter: blur(40px);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-20px) translateX(10px); }
+  }
+
+  /* Smooth fade-in on scroll */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  /* Soft glow animation */
+  @keyframes softGlow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(108, 92, 231, 0.1);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(108, 92, 231, 0.2);
+    }
+  }
+
+  /* Professional transitions */
+  a {
+    @apply transition-colors duration-300;
+  }
+
+  /* Accessibility - reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* VIBRANT GAMIFIED DESIGN SYSTEM */
+@layer components {
+  /* ==================== TYPOGRAPHY ==================== */
+  .font-display {
+    font-family: 'Baloo 2', 'Nunito', sans-serif;
+    font-weight: 800;
+  }
+
+  .font-sans {
+    font-family: 'Nunito', 'Quicksand', sans-serif;
+    font-weight: 500;
+  }
+
+  /* ==================== CARD STYLES WITH DEPTH ==================== */
+  
+  /* Game Card - Media Card Style */
+  .game-card {
+    @apply rounded-3xl overflow-hidden shadow-lg border-b-4 border-purple-300 
+    transition-all duration-300 hover:shadow-2xl bg-white;
+    
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(147, 51, 234, 0.25);
+    }
+  }
+
+  /* Feature Card - Workshop Style */
+  .feature-card {
+    @apply rounded-3xl bg-white shadow-xl border-l-4 border-b-4
+    transition-all duration-300 hover:shadow-2xl;
+    
+    &:hover {
+      transform: translateX(8px);
+      box-shadow: 0 20px 40px rgba(249, 115, 22, 0.25);
+    }
+  }
+
+  /* Event Card - Timeline/Quest Style */
+  .event-card {
+    @apply rounded-3xl bg-white shadow-lg border-l-4 border-b-4
+    transition-all duration-300 hover:shadow-2xl;
+    
+    &:hover {
+      transform: translateX(8px);
+      box-shadow: 0 20px 40px rgba(139, 92, 246, 0.25);
+    }
+  }
+
+  /* ==================== BUTTON STYLES ==================== */
+  
+  /* Primary Button - Vibrant Gradient */
+  .btn-primary-vibrant {
+    @apply px-6 py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 
+    text-white font-bold border-b-4 border-purple-700 shadow-lg
+    transition-all duration-300 hover:shadow-xl active:scale-95;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Secondary Button - Outline with Gradient Border */
+  .btn-secondary-vibrant {
+    @apply px-6 py-3 rounded-2xl border-2 border-purple-300 bg-white
+    text-purple-700 font-bold transition-all duration-300 hover:bg-purple-50;
+  }
+
+  /* Call-to-Action Button */
+  .btn-cta {
+    @apply px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-yellow-500
+    text-white font-bold border-b-4 border-orange-700 shadow-lg
+    transition-all duration-300 hover:shadow-xl active:scale-95;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* ==================== BADGE STYLES ==================== */
+  
+  /* Pill-Shaped Vibrant Badge */
+  .badge-vibrant {
+    @apply inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wide;
+  }
+
+  .badge-purple {
+    @apply badge-vibrant bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700;
+  }
+
+  .badge-orange {
+    @apply badge-vibrant bg-gradient-to-r from-orange-100 to-yellow-100 text-orange-700;
+  }
+
+  .badge-blue {
+    @apply badge-vibrant bg-gradient-to-r from-blue-100 to-cyan-100 text-blue-700;
+  }
+
+  .badge-green {
+    @apply badge-vibrant bg-gradient-to-r from-green-100 to-teal-100 text-green-700;
+  }
+
+  /* ==================== ANIMATIONS ==================== */
+  
+  /* Hover Lift Animation */
+  @keyframes hover-lift {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-8px);
+    }
+  }
+
+  .animate-hover-lift {
+    animation: hover-lift 0.3s ease-out;
+  }
+
+  /* Card Flip Animation */
+  @keyframes card-flip {
+    from {
+      transform: rotateY(0deg);
+      opacity: 0;
+    }
+    to {
+      transform: rotateY(0deg);
+      opacity: 1;
+    }
+  }
+
+  /* Image Zoom on Hover */
+  @keyframes image-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08);
+    }
+  }
+
+  .group:hover .image-zoom-on-hover {
+    animation: image-zoom 0.4s ease-out forwards;
+  }
+
+  /* Pulse Glow Animation */
+  @keyframes pulse-glow {
+    0% {
+      box-shadow: 0 0 0 0 rgba(147, 51, 234, 0.7);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(147, 51, 234, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(147, 51, 234, 0);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s infinite;
+  }
+
+  /* Bounce In Animation */
+  @keyframes bounce-in {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    70% {
+      opacity: 1;
+      transform: translateY(-4px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-bounce-in {
+    animation: bounce-in 0.6s ease-out;
+  }
+
+  /* ==================== GRADIENT BACKGROUNDS ==================== */
+  
+  /* Competitions Page Gradient */
+  .bg-competitions-gradient {
+    @apply bg-gradient-to-br from-indigo-50 via-purple-50 to-orange-50;
+  }
+
+  /* Workshops Page Gradient */
+  .bg-workshops-gradient {
+    @apply bg-gradient-to-br from-orange-50 via-yellow-50 to-pink-50;
+  }
+
+  /* Calendar Page Gradient */
+  .bg-calendar-gradient {
+    @apply bg-gradient-to-br from-purple-50 via-pink-50 to-red-50;
+  }
+
+  /* ==================== GLASSMORPHISM ==================== */
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20 rounded-xl shadow-sm hover:shadow-lg transition-all;
+  }
+
+  /* ==================== COLOR-CODED STYLES ==================== */
+  
+  /* Color-coded badges */
+  .badge-spell-bee {
+    @apply bg-purple-100 text-purple-700 border border-purple-300;
+  }
+
+  .badge-math {
+    @apply bg-teal-100 text-teal-700 border border-teal-300;
+  }
+
+  .badge-board-games {
+    @apply bg-orange-100 text-orange-700 border border-orange-300;
+  }
+
+  .badge-art {
+    @apply bg-pink-100 text-pink-700 border border-pink-300;
+  }
+
+  .badge-workshop {
+    @apply bg-blue-100 text-blue-700 border border-blue-300;
+  }
+
+  /* Professional gradient backgrounds */
+  .gradient-primary-orange {
+    background: linear-gradient(135deg, #6C5CE7 0%, #FF8C42 100%);
+  }
+
+  .gradient-teal-cyan {
+    background: linear-gradient(135deg, #2EC4B6 0%, #44B3AA 100%);
+  }
+
+  /* Icon backgrounds */
+  .icon-circle {
+    @apply flex items-center justify-center w-12 h-12 rounded-full;
+  }
+
+  /* Stage/section divider */
+  .section-divider {
+    @apply py-12 border-b border-border/30;
+  }
+
+  /* Smooth link hover */
+  .link-hover {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  /* ==================== PROGRESS BAR STYLES ==================== */
+  
+  /* Vibrant Progress Bar */
+  .progress-vibrant {
+    @apply h-3 rounded-full bg-gradient-to-r from-purple-200 to-pink-200;
+  }
+
+  .progress-vibrant-fill {
+    @apply h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full transition-all duration-1000;
+  }
+
+  /* ==================== STICKY NOTE STYLES ==================== */
+  
+  .sticky-note {
+    @apply bg-gradient-to-br from-yellow-100 to-orange-100 rounded-2xl border-2 border-dashed border-orange-300 
+    p-4 md:p-5 relative;
+  }
+
+  .sticky-note::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 2rem;
+    height: 2rem;
+    background-color: rgba(251, 146, 60, 0.3);
+    border-radius: 50%;
+  }
+
+  /* ==================== IMAGE HOVER ZOOM ==================== */
+  
+  .image-container {
+    @apply overflow-hidden rounded-2xl;
+  }
+
+  .image-container img {
+    @apply transition-transform duration-400 ease-out;
+  }
+
+  .group:hover .image-container img {
+    transform: scale(1.08);
+  }
+
+  /* ==================== TEXT UTILITIES ==================== */
+  
+  .text-slate-800 {
+    color: #1e293b;
+  }
+
+  .text-vibrant-primary {
+    @apply text-transparent bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text;
+  }
+
+  /* ==================== QUEST PATH / TIMELINE ==================== */
+  
+  .quest-path-line {
+    @apply absolute h-1 bg-gradient-to-b from-purple-300 via-pink-300 to-orange-300 rounded-full;
+  }
+
+  .quest-marker {
+    @apply relative w-8 h-8 bg-white border-4 rounded-full shadow-md ring-4 ring-purple-200;
+  }
+
+}
+
+/* ==================== RESPONSIVE TWEAKS ==================== */
+@layer utilities {
+  @media (max-width: 640px) {
+    .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    h1 {
+      @apply text-2xl md:text-3xl;
+    }
+
+    h2 {
+      @apply text-xl md:text-2xl;
+    }
+  }
+}
+
